@@ -1,0 +1,71 @@
+name: rocketchat-platform
+label: Rocket.Chat
+kind: platform
+version: 1.5.0
+description: >
+  Official Rocket.Chat gateway for Hermes Agent.
+  Receives live messages over the DDP WebSocket and sends replies through
+  REST API v1. Uses aiohttp (already a Hermes dependency) — no extra packages.
+author: Jean Brito (Rocket.Chat)
+requires_env:
+  - name: ROCKETCHAT_URL
+    description: "Server URL (e.g. https://rc.example.com)"
+    prompt: "Rocket.Chat server URL"
+    password: false
+  - name: ROCKETCHAT_TOKEN
+    description: "Personal Access Token (generate with 'Ignore Two Factor')"
+    prompt: "Personal Access Token"
+    password: true
+  - name: ROCKETCHAT_USER_ID
+    description: "Bot user _id (shown at PAT creation)"
+    prompt: "Bot user ID"
+    password: false
+optional_env:
+  - name: ROCKETCHAT_ALLOWED_USERS
+    description: "Comma-separated user IDs allowed to talk to the bot"
+    prompt: "Allowed user IDs (comma-separated)"
+    password: false
+  - name: ROCKETCHAT_ALLOW_ALL_USERS
+    description: "Allow all users to talk to the bot (dev only)"
+    prompt: "Allow all users? (true/false)"
+    password: false
+  - name: ROCKETCHAT_HOME_CHANNEL
+    description: "Room ID for cron / notification delivery"
+    prompt: "Home channel room ID (or empty)"
+    password: false
+  - name: ROCKETCHAT_SUPPRESS_HOME_CHANNEL_NOTICE
+    description: "Suppress the one-time missing home-channel notice (default: false)"
+    prompt: "Suppress missing home-channel notice? (true/false)"
+    password: false
+  - name: ROCKETCHAT_REQUIRE_MENTION
+    description: "Require @mention in channels (default: true)"
+    prompt: "Require @mention in channels?"
+    password: false
+  - name: ROCKETCHAT_FREE_RESPONSE_CHANNELS
+    description: "Room IDs or #names exempt from mention requirement (comma-separated)"
+    prompt: "Free-response rooms (ids or #names)"
+    password: false
+  - name: ROCKETCHAT_REPLY_MODE
+    description: "Reply mode: 'thread' in channels/groups, 'off' for flat; DM bot replies stay flat"
+    prompt: "Reply mode (thread / off)"
+    password: false
+  - name: ROCKETCHAT_REACTIONS
+    description: "Add 👀/✅/❌ reactions on channel messages (default: true)"
+    prompt: "Enable channel reactions? (true/false)"
+    password: false
+  - name: ROCKETCHAT_ALLOW_INSECURE_HTTP
+    description: "Allow a plain HTTP Rocket.Chat URL; use only on a trusted local network (default: false)"
+    prompt: "Allow insecure HTTP? (true/false)"
+    password: false
+  - name: ROCKETCHAT_MEDIA_DOWNLOAD_MAX_BYTES
+    description: "Maximum total inbound attachment bytes per event (default: 104857600)"
+    prompt: "Maximum network media download bytes"
+    password: false
+  - name: ROCKETCHAT_THREAD_CONTEXT_MAX_CHARS
+    description: "Maximum untrusted thread context injected into one inbound turn (default: 20000)"
+    prompt: "Maximum inbound thread context characters"
+    password: false
+  - name: ROCKETCHAT_TOPIC_SYNC
+    description: "Enable Hermes title to Rocket.Chat topic writes (default: false)"
+    prompt: "Enable topic sync? (true/false)"
+    password: false
